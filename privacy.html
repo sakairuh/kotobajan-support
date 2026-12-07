@@ -19,7 +19,7 @@
 <p>「ことば雀」（以下「本アプリ」）は、個人開発者の Ryohei Sakai（以下「開発者」）が提供する、ひらがなの牌で単語を作る麻雀ゲームです。本アプリにおける情報の取り扱いについて、以下のとおり定めます。</p>
 
 <h2>1. 開発者が収集する情報</h2>
-<p>開発者は、氏名、メールアドレス、住所、位置情報、写真など、利用者を特定できる情報を収集しません。アカウントの登録もありません。開発者のサーバーに送られるのは、次の「3. 今日の二十手と早並べの順位表」と「4. 友だちと対戦」に書いた情報だけです。</p>
+<p>開発者は、氏名、メールアドレス、住所、位置情報、写真など、利用者を特定できる情報を収集しません。アカウントの登録もありません。開発者のサーバーに送られるのは、次の「3. 今日の二十手と早並べの順位表」「4. 友だちと対戦」「7. 単語の報告と外部のサイト」に書いた情報だけです。このほか本アプリは、起動したときなどに新しい辞書（単語のデータ）があるかを開発者のサーバーに問い合わせ、あれば受け取って次の起動から使います。この問い合わせでは、利用者や端末についての情報を送りません。</p>
 
 <h2>2. 端末の中に保存する情報</h2>
 <p>本アプリは、遊ぶために必要な次の情報を、お使いの端末の中にだけ保存します。</p>
@@ -29,6 +29,7 @@
   <li>購入済みかどうか</li>
   <li>設定（牌の字の書体、音、振動、自動の操作）と、遊び方を表示したかどうか</li>
   <li>順位表に使う端末ごとの番号・名前・称号</li>
+  <li>単語の報告に添える名前（書いたとき）と、サーバーから受け取った辞書</li>
 </ul>
 <p>本アプリを削除すると、これらの情報はすべて端末から消去されます。</p>
 
@@ -43,6 +44,8 @@
 <p>サーバーは、手の並びから点と作った語を数え直して、順位表に載せます。名前・称号・点・作った語・続けて載った日数（早並べでは、最後の語を作った時刻も）は、順位表を開いたほかの利用者にも表示されます（今日の二十手の作った語は、その日が終わってから表示します）。名前を決めるまでは、名前と手の並びは送りません（順位表を開いたときは、表を出すために端末ごとの番号と日付だけを送ります）。</p>
 <p>通信のとき、Cloudflare は IP アドレスなどの通信の情報を受け取ることがあります。開発者は、IP アドレスを順位表の記録に保存しません。Cloudflare による情報の取り扱いは、<a href="https://www.cloudflare.com/ja-jp/privacypolicy/">Cloudflare のプライバシーポリシー</a> をご覧ください。</p>
 <p>順位表の記録の削除を希望する場合は、順位表に出した名前と、載った日を添えて、下のお問い合わせ先までご連絡ください。</p>
+
+<p>また、遊ばれ方を知って改善に役立てるため、今日の二十手か早並べを1回遊び終えるたびに、どちらの遊びか・日付・その日の1回目かどうかだけを送り、サーバーは日ごとの回数だけを数えます。端末ごとの番号や名前は送りません。</p>
 
 <h2>4. 友だちと対戦</h2>
 <p>本アプリの「友だちと対戦」では、合言葉の部屋に集まって対局します。部屋を作る・入る・対局するとき、本アプリは開発者のサーバー（Cloudflare Workers）に次の情報を送ります。</p>
@@ -63,7 +66,16 @@
 <p>買い切り（遊び放題）の購入と購入の復元は、Apple の App Store を通じて行われます。この手続きで扱われる情報は、Apple のプライバシーポリシーに従って Apple が取り扱います。開発者が支払いの情報を受け取ることはありません。「友だちと対戦」で部屋を作るときに送る購入の記録については、「4. 友だちと対戦」をご覧ください。</p>
 
 <h2>7. 単語の報告と外部のサイト</h2>
-<p>本アプリの「単語を報告」は、GitHub（GitHub, Inc. のサービス）のページを開きます。報告の内容は、利用者が GitHub で送信したときに公開され、GitHub のプライバシーポリシーに従って取り扱われます。本アプリの中には、出典や単語データの公開先など、外部の Web サイトへのリンクがあります。</p>
+<p>本アプリの「単語を報告」で報告を送ると、本アプリは開発者のサーバー（Cloudflare Workers）に次の情報を送ります。</p>
+<ul>
+  <li>報告の種類と、単語の読み</li>
+  <li>報告の内容（利用者が書いた文）</li>
+  <li>スペシャルサンクスに載せる名前（書いたときだけ）</li>
+  <li>本アプリの画面の言語</li>
+</ul>
+<p>サーバーは、これを単語データの公開先（GitHub, Inc. のサービス「GitHub」の公開リポジトリ sakairuh/kotobajan-data）に、開発者のボットから issue として載せます。報告の内容と名前は、誰でも見られる形で公開されます。端末ごとの番号は送らず、サーバーにも報告を保存しません。報告が採用されたときは、名前（書いていなければ載せません）と採用した件数を、本アプリの「このアプリについて」のスペシャルサンクスと、公開リポジトリに載せます。名前を変えたい・載せないでほしい・報告を消してほしい場合は、下のお問い合わせ先までご連絡ください。</p>
+<p>報告を立て続けに送る試みを防ぐため、Cloudflare が IP アドレスごとに送る回数を数えます。開発者は IP アドレスを保存しません。送れなかったときに GitHub のページから送る場合は、その報告は GitHub で送信したときに公開され、GitHub のプライバシーポリシーに従って取り扱われます。</p>
+<p>本アプリの中には、出典や単語データの公開先など、外部の Web サイトへのリンクがあります。</p>
 
 <h2>8. カメラ・マイク・写真・位置情報</h2>
 <p>本アプリは、カメラ、マイク、位置情報を使用しません。写真は、利用者が画像を保存するとき（共有の画面の「画像を保存」や、ゲームの中で画面を撮ったとき）に、端末の写真に追加するだけです。写真を読み取ることはなく、保存した画像を開発者に送ることもありません。初めて保存するときに、端末が写真への追加の許可を求めます。</p>
@@ -85,7 +97,7 @@ Ryohei Sakai：<a href="mailto:sukima.apps.dev@gmail.com">sukima.apps.dev@gmail.
 <p>Kotoba-jan (ことば雀, "the App") is a mahjong game played with hiragana tiles, provided by Ryohei Sakai, an individual developer ("the Developer"). This policy explains how the App handles information.</p>
 
 <h2>1. Information the Developer collects</h2>
-<p>The Developer does not collect any information that can identify you, such as your name, email address, address, location, or photos. There is no account registration. The only information sent to the Developer's server is described in section 3, Daily Twenty and Speed Words leaderboards, and section 4, Play with Friends.</p>
+<p>The Developer does not collect any information that can identify you, such as your name, email address, address, location, or photos. There is no account registration. The only information sent to the Developer's server is described in section 3, Daily Twenty and Speed Words leaderboards, section 4, Play with Friends, and section 7, Word reports and external sites. In addition, when it starts and at similar times, the App asks the Developer's server whether a newer dictionary (word data) is available, and if so downloads it to use from the next launch. This request sends no information about you or your device.</p>
 
 <h2>2. Information stored on your device</h2>
 <p>The App stores the following information only on your device, as needed to play:</p>
@@ -95,6 +107,7 @@ Ryohei Sakai：<a href="mailto:sukima.apps.dev@gmail.com">sukima.apps.dev@gmail.
   <li>Whether the purchase has been made</li>
   <li>Settings (tile font, sound, vibration, auto-play options) and whether the how-to-play guide has been shown</li>
   <li>The per-device number, name, and title used for the leaderboard</li>
+  <li>The name you add to word reports (if you enter one), and the dictionary downloaded from the server</li>
 </ul>
 <p>Deleting the App removes all of this information from your device.</p>
 
@@ -109,6 +122,8 @@ Ryohei Sakai：<a href="mailto:sukima.apps.dev@gmail.com">sukima.apps.dev@gmail.
 <p>The server recounts your score and words from your moves and adds you to the leaderboard. Your name, title, score, words, and the number of days in a row you appeared (in Speed Words, also when you made your last word) are shown to other users who open the leaderboard (Daily Twenty words are shown only after that day is over). Your name and moves are not sent until you choose a name (opening the leaderboard sends only the per-device number and the date, to show the board).</p>
 <p>Cloudflare may receive connection information such as your IP address. The Developer does not store IP addresses in the leaderboard records. See the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a> for how Cloudflare handles information.</p>
 <p>To have your leaderboard records deleted, contact the address below with the name you used and the dates you appeared.</p>
+
+<p>Also, to understand how the App is played and to improve it, each time you finish a play of Daily Twenty or Speed Words the App sends only which of the two it was, the date, and whether it was your first play of the day; the server keeps only daily counts. The per-device number and your name are not sent.</p>
 
 <h2>4. Play with Friends</h2>
 <p>In Play with Friends (友だちと対戦), players meet in a room with a passphrase and play a match. When you create or join a room and play, the App sends the following to the Developer's server (Cloudflare Workers):</p>
@@ -129,7 +144,16 @@ Ryohei Sakai：<a href="mailto:sukima.apps.dev@gmail.com">sukima.apps.dev@gmail.
 <p>Purchases and restores are processed through Apple's App Store, and any information involved is handled by Apple in accordance with Apple's Privacy Policy. The Developer does not receive any payment information. For the purchase record sent when you create a room in Play with Friends, see section 4.</p>
 
 <h2>7. Word reports and external sites</h2>
-<p>"単語を報告" (Report a word) opens a page on GitHub, a service of GitHub, Inc. What you submit there becomes public and is handled under GitHub's privacy policy. The App also contains links to external websites, such as sources and the published word data.</p>
+<p>When you send a report with "Report a word" (単語を報告), the App sends the following to the Developer's server (Cloudflare Workers):</p>
+<ul>
+  <li>The kind of report and the word's reading</li>
+  <li>The details you write</li>
+  <li>A name for the Special Thanks (only if you enter one)</li>
+  <li>The language of the App's screens</li>
+</ul>
+<p>The server posts it as an issue, from the Developer's bot, to the public repository where the word data is published (sakairuh/kotobajan-data on GitHub, a service of GitHub, Inc.). The details and the name are public for anyone to see. The per-device number is not sent, and the server does not keep the report. If a report is adopted, your name (not listed if you left it blank) and the number of adopted reports appear in the Special Thanks in the App's "About This App" and in the public repository. To change or remove your name, or to have a report deleted, contact the address below.</p>
+<p>To prevent floods of reports, Cloudflare counts how often each IP address sends them. The Developer does not store IP addresses. If sending fails and you report through the GitHub page instead, that report becomes public when you submit it on GitHub and is handled under GitHub's privacy policy.</p>
+<p>The App also contains links to external websites, such as sources and the published word data.</p>
 
 <h2>8. Camera, microphone, photos, and location</h2>
 <p>The App does not use the camera, microphone, or location. It only adds images to your photo library when you save one ("Save Image" on the share sheet, or a screen you capture in the game). It never reads your photos, and saved images are not sent to the developer. The first time you save, your device asks for permission to add to Photos.</p>
